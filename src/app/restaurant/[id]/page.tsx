@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { StaggerContainer, StaggerItem } from '@/components/ui/StaggerContainer';
+import { microInteractions } from '@/hooks/useMicroInteractions';
 import {
   Star,
   Clock,
@@ -265,12 +267,14 @@ export default function RestaurantPage() {
                         exit={{ height: 0, opacity: 0 }}
                         className="space-y-3"
                       >
-                        {items.map((item) => (
-                          <motion.div
-                            key={item.id}
+                        <StaggerContainer staggerDelay={0.04}>
+                          {items.map((item) => (
+                          <StaggerItem key={item.id}>
+                            <motion.div
                             layout
-                            className="flex gap-4 p-4 rounded-xl border border-border bg-card hover:shadow-md transition-all cursor-pointer"
+                            className="flex gap-4 p-4 rounded-xl border border-border bg-card cursor-pointer"
                             onClick={() => setSelectedFood(item)}
+                            {...microInteractions.lift}
                           >
                             <div className="flex-1 min-w-0">
                               <div className="flex items-start gap-2">
@@ -327,7 +331,9 @@ export default function RestaurantPage() {
                               </Button>
                             </div>
                           </motion.div>
+                          </StaggerItem>
                         ))}
+                        </StaggerContainer>
                       </motion.div>
                     )}
                   </AnimatePresence>

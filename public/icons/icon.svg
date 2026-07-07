@@ -4,7 +4,46 @@
       <stop offset="0%" style="stop-color:#E23744"/>
       <stop offset="100%" style="stop-color:#C62828"/>
     </linearGradient>
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35"/>
+      <stop offset="100%" style="stop-color:#E23744"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="80" fill="url(#grad)"/>
-  <text x="256" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="280" font-weight="900" fill="white" text-anchor="middle" dominant-baseline="central">F</text>
+  <!-- Background rounded rect -->
+  <rect width="512" height="512" rx="90" fill="url(#grad)"/>
+  <!-- Inner decorative ring (maskable safe zone = 80% = ~410px) -->
+  <rect x="51" y="51" width="410" height="410" rx="60" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="6"/>
+  <!-- Food icon: plate/bowl outline -->
+  <ellipse cx="256" cy="260" rx="120" ry="50" fill="rgba(255,255,255,0.15)"/>
+  <ellipse cx="256" cy="260" rx="100" ry="40" fill="rgba(255,255,255,0.1)"/>
+  <!-- Steam lines -->
+  <path d="M210 190 Q215 170 210 150" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="d" values="M210 190 Q215 170 210 150;M210 190 Q220 165 215 140;M210 190 Q215 170 210 150" dur="2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M256 180 Q261 160 256 140" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5">
+    <animate attributeName="d" values="M256 180 Q261 160 256 140;M256 180 Q266 155 261 130;M256 180 Q261 160 256 140" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M302 190 Q307 170 302 150" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.4">
+    <animate attributeName="d" values="M302 190 Q307 170 302 150;M302 190 Q312 165 307 140;M302 190 Q307 170 302 150" dur="3s" repeatCount="indefinite"/>
+  </path>
+  <!-- Fork (left) -->
+  <g transform="translate(150, 260) rotate(-20)">
+    <line x1="0" y1="0" x2="0" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <line x1="-8" y1="-15" x2="-8" y2="0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-18" x2="0" y2="0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="-15" x2="8" y2="0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="white" stroke-width="3"/>
+  </g>
+  <!-- Knife (right) -->
+  <g transform="translate(362, 260) rotate(20)">
+    <line x1="0" y1="0" x2="0" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 -25 Q12 -15 12 0 L0 0 Z" fill="white"/>
+  </g>
+  <!-- Text F in center (smaller, over the plate) -->
+  <text x="256" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="110" font-weight="800" fill="white" text-anchor="middle" dominant-baseline="central" opacity="0.25">F</text>
+  <!-- Small decorative dots -->
+  <circle cx="130" cy="130" r="6" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="382" cy="130" r="4" fill="rgba(255,255,255,0.15)"/>
+  <circle cx="100" cy="350" r="5" fill="rgba(255,255,255,0.15)"/>
+  <circle cx="412" cy="350" r="3" fill="rgba(255,255,255,0.12)"/>
 </svg>

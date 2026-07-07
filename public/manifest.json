@@ -1,17 +1,20 @@
 {
-  "name": "FoodHub - Food Delivery",
+  "name": "FoodHub - Delicious Food Delivered to Your Doorstep",
   "short_name": "FoodHub",
-  "description": "Delicious food delivered to your doorstep. Order from the best local restaurants.",
+  "description": "Order food online from the best local restaurants. Fast delivery, easy ordering, and delicious meals delivered to your doorstep.",
   "start_url": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "background_color": "#FAFAFA",
   "theme_color": "#E23744",
   "orientation": "portrait-primary",
   "scope": "/",
-  "categories": ["food", "lifestyle", "utilities"],
+  "categories": ["food", "lifestyle", "utilities", "travel"],
   "lang": "en-US",
   "dir": "ltr",
   "prefer_related_applications": false,
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b4",
+  "edge_side_panel": {},
   "icons": [
     {
       "src": "/icons/icon-72x72.png",
@@ -60,6 +63,66 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search Restaurants",
+      "short_name": "Search",
+      "description": "Find restaurants and food near you",
+      "url": "/search",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ]
+    },
+    {
+      "name": "Your Orders",
+      "short_name": "Orders",
+      "description": "View your recent and active orders",
+      "url": "/dashboard/user",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "short_name": "Cart",
+      "description": "View your cart and checkout",
+      "url": "/checkout",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "FoodHub Home Screen"
+    },
+    {
+      "src": "/screenshots/restaurant.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Restaurant Menu"
     }
   ]
 }

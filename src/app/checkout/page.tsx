@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { StaggerContainer, StaggerItem } from '@/components/ui/StaggerContainer';
+import { microInteractions } from '@/hooks/useMicroInteractions';
 import {
   MapPin,
   CreditCard,
@@ -77,12 +79,10 @@ export default function CheckoutPage() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-4 sm:space-y-6">
+            <StaggerContainer staggerDelay={0.08}>
             {/* Delivery Address */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="glass-card rounded-2xl p-4 sm:p-6"
-            >
+            <StaggerItem>
+            <motion.div className="glass-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2 mb-4">
                 <MapPin className="w-5 h-5 text-primary" />
                 <h2 className="font-semibold text-lg">Delivery Address</h2>
@@ -157,14 +157,11 @@ export default function CheckoutPage() {
                 )}
               </div>
             </motion.div>
+            </StaggerItem>
 
             {/* Payment Method */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="glass-card rounded-2xl p-4 sm:p-6"
-            >
+            <StaggerItem>
+            <motion.div className="glass-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2 mb-4">
                 <CreditCard className="w-5 h-5 text-primary" />
                 <h2 className="font-semibold text-lg">Payment Method</h2>
@@ -218,14 +215,11 @@ export default function CheckoutPage() {
                 </div>
               )}
             </motion.div>
+            </StaggerItem>
 
             {/* Special Instructions */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="glass-card rounded-2xl p-4 sm:p-6"
-            >
+            <StaggerItem>
+            <motion.div className="glass-card rounded-2xl p-4 sm:p-6">
               <h2 className="font-semibold text-lg mb-2 sm:mb-4">Special Instructions</h2>
               <Textarea
                 placeholder="Any instructions for the restaurant or delivery partner?"
@@ -235,14 +229,11 @@ export default function CheckoutPage() {
                 onChange={(e) => useCartStore.getState().setSpecialInstructions(e.target.value)}
               />
             </motion.div>
+            </StaggerItem>
 
             {/* Delivery Time */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="glass-card rounded-2xl p-4 sm:p-6"
-            >
+            <StaggerItem>
+            <motion.div className="glass-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-primary" />
                 <div>
@@ -253,6 +244,8 @@ export default function CheckoutPage() {
                 </div>
               </div>
             </motion.div>
+            </StaggerItem>
+            </StaggerContainer>
 
             {/* Security Badge */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">

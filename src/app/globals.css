@@ -335,3 +335,343 @@
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+
+/* ============ Hero Animations ============ */
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(2deg); }
+  66% { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-8px) translateX(4px); }
+  50% { transform: translateY(-14px) translateX(-2px); }
+  75% { transform: translateY(-4px) translateX(3px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; filter: blur(60px); }
+  50% { opacity: 0.7; filter: blur(80px); }
+}
+
+@keyframes food-float-1 {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-20px) rotate(10deg) scale(1.05); }
+}
+
+@keyframes food-float-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-15px) rotate(-8deg) scale(1.03); }
+}
+
+@keyframes food-float-3 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-10px) translateX(8px); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 8s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-food-1 {
+  animation: food-float-1 5s ease-in-out infinite;
+}
+
+.animate-food-2 {
+  animation: food-float-2 7s ease-in-out infinite;
+}
+
+.animate-food-3 {
+  animation: food-float-3 6s ease-in-out infinite;
+}
+
+/* ============ Card Enhancements ============ */
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+
+.card-shine:hover::before {
+  left: 125%;
+}
+
+.dark .card-shine::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+}
+
+/* Image shimmer placeholder */
+.img-placeholder {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    var(--muted-foreground) 50%,
+    var(--muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Food card image zoom overlay */
+.food-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.6) 0%,
+    rgba(0,0,0,0.2) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.food-card-image:hover::after {
+  opacity: 1;
+}
+
+/* Rating badge glow */
+.rating-glow {
+  box-shadow: 0 0 12px rgba(46, 204, 113, 0.3);
+}
+
+/* Price tag chip */
+.price-chip {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .price-chip {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============ PWA / Offline Styles ============ */
+
+/* Offline indicator */
+html.offline body::before {
+  content: 'You are offline — some features may be limited';
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #E23744;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 500;
+  animation: slide-in-up 0.3s ease-out;
+}
+
+/* Prevent pull-to-refresh on PWA */
+html.pwa-mode {
+  overscroll-behavior-y: contain;
+}
+
+/* PWA standalone mode adjustments */
+@media all and (display-mode: standalone) {
+  /* Add extra padding for the status bar area */
+  header {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+
+  /* Hide install prompts when already installed */
+  .pwa-install-prompt {
+    display: none !important;
+  }
+
+  /* Longer transition for body to avoid white flash */
+  body {
+    background-color: var(--background);
+    transition: background-color 0.3s ease;
+  }
+
+  /* Prevent text selection in app mode */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Allow text selection in input fields */
+  input, textarea, [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* iOS Safari PWA standalone */
+@supports (-webkit-touch-callout: none) {
+  @media all and (display-mode: standalone) {
+    /* Fix for iOS status bar overlap */
+    .safe-area-top {
+      padding-top: env(safe-area-inset-top, 20px);
+    }
+    .safe-area-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    /* Prevent rubber-band scrolling on iOS PWA */
+    html, body {
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+/* Smooth appearance animation for full page loads in PWA */
+@keyframes pwa-appear {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media all and (display-mode: standalone) {
+  main {
+    animation: pwa-appear 0.3s ease-out;
+  }
+}
+
+/* PWA splash screen alignment */
+.apple-splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Loading screen for PWA */
+.pwa-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+/* PWA update toast */
+.pwa-update-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+  color: var(--foreground);
+  animation: slide-in-up 0.3s ease-out;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+}
+
+.pwa-update-btn {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #E23744 0%, #C62828 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 32px;
+}
+
+.pwa-update-btn:hover {
+  box-shadow: 0 4px 12px rgba(226, 55, 68, 0.3);
+  transform: translateY(-1px);
+}
+
+.pwa-update-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Network status badge */
+.network-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.network-badge.online {
+  background: rgba(46, 204, 113, 0.1);
+  color: #2ECC71;
+}
+
+.network-badge.offline {
+  background: rgba(231, 76, 60, 0.1);
+  color: #E74C3C;
+}

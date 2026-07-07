@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { StaggerContainer, StaggerItem } from '@/components/ui/StaggerContainer';
+import { microInteractions } from '@/hooks/useMicroInteractions';
 import {
   Search,
   SlidersHorizontal,
@@ -275,16 +277,14 @@ export default function SearchPage() {
                 <Button variant="outline" size="sm" className="sm:h-auto" onClick={clearFilters}>Clear Filters</Button>
               </div>
             ) : (
-              <div className="space-y-3 sm:space-y-4">
-                {sortedRestaurants.map((restaurant, index) => (
-                  <motion.div
-                    key={restaurant.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.03 }}
-                  >
+              <StaggerContainer staggerDelay={0.03} className="space-y-3 sm:space-y-4">
+                {sortedRestaurants.map((restaurant) => (
+                  <StaggerItem key={restaurant.id}>
                     <Link href={`/restaurant/${restaurant.id}`}>
-                      <div className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-border bg-card hover:shadow-lg transition-all group active:scale-[0.98]">
+                      <motion.div
+                        className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-border bg-card group active:scale-[0.98]"
+                        {...microInteractions.lift}
+                      >
                         <img
                           src={restaurant.banner_image}
                           alt={restaurant.name}
@@ -340,11 +340,11 @@ export default function SearchPage() {
                             </span>
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
                     </Link>
-                  </motion.div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             )}
           </div>
         </div>

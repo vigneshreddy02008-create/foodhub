@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { microInteractions } from '@/hooks/useMicroInteractions';
 import {
   Search,
   ShoppingCart,
@@ -258,17 +259,21 @@ export function Header() {
                 <span>New York, NY</span>
               </button>
 
-              {/* Mobile Nav Links */}
-              <nav className="space-y-0.5">
+              {/* Mobile Nav Links */}                  <nav className="space-y-0.5">
                 {navLinks.map((link) => (
-                  <Link
+                  <motion.div
                     key={link.href}
+                    whileHover={{ x: 4 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  >
+                  <Link
                     href={link.href}
                     className="block px-3 py-3 rounded-xl text-sm font-medium hover:bg-muted transition-colors active:bg-muted/80"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {link.label}
                   </Link>
+                  </motion.div>
                 ))}
               </nav>
 

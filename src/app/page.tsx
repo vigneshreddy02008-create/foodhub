@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { StaggerContainer, StaggerItem } from '@/components/ui/StaggerContainer';
+import { microInteractions } from '@/hooks/useMicroInteractions';
 import {
   Search,
   MapPin,
@@ -241,22 +243,26 @@ export default function HomePage() {
                   <p className="text-sm text-muted-foreground">Try a different category or search term</p>
                 </div>
               ) : (
-                restaurants.map((restaurant, index) => (
-                  <motion.div
-                    key={restaurant.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.03 }}
-                  >
+                <StaggerContainer staggerDelay={0.03} className="space-y-3">
+                  {restaurants.map((restaurant) => (
+                    <StaggerItem key={restaurant.id}>
                     <Link href={`/restaurant/${restaurant.id}`}>
-                      <div className="flex gap-3 p-3 rounded-2xl border border-border bg-card hover:shadow-lg transition-all active:scale-[0.98]">                          <div className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden flex-shrink-0">
+                      <motion.div
+                        className="flex gap-3 p-3 rounded-2xl border border-border bg-card card-shine active:scale-[0.98]"
+                        {...microInteractions.lift}
+                      >                          <div className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden flex-shrink-0">
+                          <div className="absolute inset-0 bg-muted img-placeholder" />
                           <img
                             src={restaurant.banner_image}
                             alt={restaurant.name}
-                            className="w-full h-full object-cover"
+                            className="relative w-full h-full object-cover"
+                            loading="lazy"
                           />
-                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
-                            <span className="text-[10px] text-white font-semibold">Free delivery</span>
+                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-1.5">
+                            <div className="flex items-center gap-1">
+                              <span className="text-[10px] text-white font-semibold drop-shadow-sm">Free delivery</span>
+                              <span className="text-[9px] text-green-300 font-medium ml-auto">{restaurant.delivery_time} min</span>
+                            </div>
                           </div>
                         </div>
                         <div className="flex-1 min-w-0">
@@ -264,7 +270,7 @@ export default function HomePage() {
                             <h3 className="font-bold text-sm md:text-base text-secondary dark:text-white truncate">
                               {restaurant.name}
                             </h3>
-                            <div className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-green-500/10 text-green-600 text-xs font-semibold flex-shrink-0">
+                            <div className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-green-500/10 text-green-600 text-xs font-semibold flex-shrink-0 rating-glow">
                               <Star className="w-3 h-3 fill-current" />
                               {restaurant.rating}
                             </div>
@@ -296,10 +302,11 @@ export default function HomePage() {
                             )}
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
                     </Link>
-                  </motion.div>
-                ))
+                    </StaggerItem>
+                  ))}
+                </StaggerContainer>
               )}
             </div>
           </section>
@@ -339,21 +346,23 @@ export default function HomePage() {
 /* ============ Restaurant List Component ============ */
 function RestaurantList({ restaurants }: { restaurants: typeof mockRestaurants }) {
   return (
-    <div className="space-y-3">
-      {restaurants.map((restaurant, index) => (
-        <motion.div
-          key={restaurant.id}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.02 }}
-        >
+    <StaggerContainer staggerDelay={0.02} className="space-y-3">
+      {restaurants.map((restaurant) => (
+        <StaggerItem key={restaurant.id}>
           <Link href={`/restaurant/${restaurant.id}`}>
-            <div className="flex gap-3 p-3 rounded-2xl border border-border bg-card hover:shadow-md transition-all active:scale-[0.98]">
-              <img
-                src={restaurant.banner_image}
-                alt={restaurant.name}
-                className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
-              />
+            <motion.div
+              className="flex gap-3 p-3 rounded-2xl border border-border bg-card card-shine active:scale-[0.98]"
+              {...microInteractions.lift}
+            >
+              <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                <div className="absolute inset-0 bg-muted img-placeholder" />
+                <img
+                  src={restaurant.banner_image}
+                  alt={restaurant.name}
+                  className="relative w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between">
                   <h3 className="font-bold text-sm text-secondary dark:text-white truncate">{restaurant.name}</h3>
@@ -368,10 +377,10 @@ function RestaurantList({ restaurants }: { restaurants: typeof mockRestaurants }
                   <Bike className="w-3 h-3" />{formatPrice(restaurant.delivery_fee)}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </Link>
-        </motion.div>
+        </StaggerItem>
       ))}
-    </div>
+    </StaggerContainer>
   );
 }
