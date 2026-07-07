@@ -71,17 +71,17 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-secondary dark:text-white mb-8">Checkout</h1>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 md:pb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-secondary dark:text-white mb-6 sm:mb-8">Checkout</h1>
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-4 sm:space-y-6">
             {/* Delivery Address */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-4 sm:p-6"
             >
               <div className="flex items-center gap-2 mb-4">
                 <MapPin className="w-5 h-5 text-primary" />
@@ -92,7 +92,7 @@ export default function CheckoutPage() {
                 {mockAddresses.map((addr) => (
                   <label
                     key={addr.id}
-                    className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
+                    className={`flex items-start gap-3 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all ${
                       selectedAddress === addr.id
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/50'
@@ -104,7 +104,7 @@ export default function CheckoutPage() {
                       value={addr.id}
                       checked={selectedAddress === addr.id}
                       onChange={() => setSelectedAddress(addr.id)}
-                      className="mt-1 accent-primary"
+                      className="mt-1 accent-primary w-4 h-4"
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
@@ -163,30 +163,30 @@ export default function CheckoutPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-4 sm:p-6"
             >
               <div className="flex items-center gap-2 mb-4">
                 <CreditCard className="w-5 h-5 text-primary" />
                 <h2 className="font-semibold text-lg">Payment Method</h2>
               </div>
 
-              <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
+              <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-2 sm:space-y-3">
                 {paymentMethods.map((method) => (
                   <label
                     key={method.id}
-                    className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${
+                    className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all ${
                       paymentMethod === method.id
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/50'
                     }`}
                   >
-                    <RadioGroupItem value={method.id} className="accent-primary" />
-                    <method.icon className={`w-6 h-6 ${
+                    <RadioGroupItem value={method.id} className="accent-primary w-4 h-4" />
+                    <method.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${
                       paymentMethod === method.id ? 'text-primary' : 'text-muted-foreground'
                     }`} />
-                    <div className="flex-1">
-                      <p className="font-semibold text-sm">{method.label}</p>
-                      <p className="text-xs text-muted-foreground">{method.description}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm truncate">{method.label}</p>
+                      <p className="text-xs text-muted-foreground truncate">{method.description}</p>
                     </div>
                   </label>
                 ))}
@@ -224,13 +224,13 @@ export default function CheckoutPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-4 sm:p-6"
             >
-              <h2 className="font-semibold text-lg mb-4">Special Instructions</h2>
+              <h2 className="font-semibold text-lg mb-2 sm:mb-4">Special Instructions</h2>
               <Textarea
                 placeholder="Any instructions for the restaurant or delivery partner?"
                 className="rounded-xl"
-                rows={3}
+                rows={2}
                 value={specialInstructions}
                 onChange={(e) => useCartStore.getState().setSpecialInstructions(e.target.value)}
               />
@@ -241,13 +241,13 @@ export default function CheckoutPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-4 sm:p-6"
             >
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-primary" />
                 <div>
-                  <h2 className="font-semibold">Estimated Delivery</h2>
-                  <p className="text-sm text-muted-foreground">
+                  <h2 className="font-semibold text-sm sm:text-base">Estimated Delivery</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
                     {restaurant?.delivery_time || '25-35'} minutes • Free delivery above $20
                   </p>
                 </div>
@@ -263,7 +263,7 @@ export default function CheckoutPage() {
 
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-24 glass-card rounded-2xl p-6">
+            <div className="sticky top-24 glass-card rounded-2xl p-4 sm:p-6">
               <h2 className="font-semibold text-lg mb-4">Order Summary</h2>
 
               {/* Restaurant Info */}

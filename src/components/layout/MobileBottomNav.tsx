@@ -44,8 +44,10 @@ export function MobileBottomNav() {
     : filteredNav.filter((item) => !item.requireAuth);
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-lg border-t border-border pb-[env(safe-area-inset-bottom,0px)]">
-      <div className="flex items-center justify-around h-16 px-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-lg border-t border-border"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
+      <div className="flex items-center justify-around h-16 px-1">
         {finalNav.map((item) => {
           const isActive = item.href === '/'
             ? pathname === '/'
@@ -55,31 +57,39 @@ export function MobileBottomNav() {
             <Link
               key={`${item.href}-${item.label}`}
               href={item.href}
-              className="relative flex flex-col items-center justify-center min-w-[60px] h-full"
+              className="relative flex flex-col items-center justify-center min-w-[56px] h-full active:scale-95 transition-transform"
             >
               <div className="relative">
                 {item.showBadge && itemCount > 0 ? (
                   <>
+                    <div className={`p-1.5 rounded-xl transition-colors ${
+                      isActive ? 'bg-primary/10' : ''
+                    }`}>
+                      <item.icon
+                        className={`w-5 h-5 transition-colors ${
+                          isActive ? 'text-primary' : 'text-muted-foreground'
+                        }`}
+                      />
+                    </div>
+                    <Badge className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 p-0 flex items-center justify-center bg-primary text-primary-foreground text-[8px] font-bold rounded-full border-2 border-background">
+                      {itemCount > 9 ? '9+' : itemCount}
+                    </Badge>
+                  </>
+                ) : (
+                  <div className={`p-1.5 rounded-xl transition-colors ${
+                    isActive ? 'bg-primary/10' : ''
+                  }`}>
                     <item.icon
                       className={`w-5 h-5 transition-colors ${
                         isActive ? 'text-primary' : 'text-muted-foreground'
                       }`}
                     />
-                    <Badge className="absolute -top-2 -right-2 w-4 h-4 p-0 flex items-center justify-center bg-primary text-primary-foreground text-[8px] font-bold rounded-full">
-                      {itemCount > 9 ? '9+' : itemCount}
-                    </Badge>
-                  </>
-                ) : (
-                  <item.icon
-                    className={`w-5 h-5 transition-colors ${
-                      isActive ? 'text-primary' : 'text-muted-foreground'
-                    }`}
-                  />
+                  </div>
                 )}
               </div>
               <span
                 className={`text-[10px] mt-0.5 font-medium transition-colors ${
-                  isActive ? 'text-primary' : 'text-muted-foreground'
+                  isActive ? 'text-primary font-semibold' : 'text-muted-foreground'
                 }`}
               >
                 {item.label}
@@ -87,7 +97,7 @@ export function MobileBottomNav() {
               {isActive && (
                 <motion.div
                   layoutId="bottomNavIndicator"
-                  className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-primary"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-primary"
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />
               )}

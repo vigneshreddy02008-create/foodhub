@@ -71,8 +71,8 @@ export function Header() {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
@@ -231,9 +231,7 @@ export function Header() {
             </Button>
           </div>
         </div>
-      </div>
-
-      {/* Mobile Menu */}
+      </div>        {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -242,7 +240,7 @@ export function Header() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden border-t border-border bg-white dark:bg-[#0A0A0F]"
           >
-            <div className="px-4 py-4 space-y-3">
+            <div className="px-3 py-3 space-y-2">
               {/* Mobile Search */}
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -261,12 +259,12 @@ export function Header() {
               </button>
 
               {/* Mobile Nav Links */}
-              <nav className="space-y-1">
+              <nav className="space-y-0.5">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                    className="block px-3 py-3 rounded-xl text-sm font-medium hover:bg-muted transition-colors active:bg-muted/80"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {link.label}
@@ -291,7 +289,7 @@ export function Header() {
               {/* Mobile Dark Mode */}
               <button
                 onClick={toggleDarkMode}
-                className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className="flex items-center gap-3 w-full px-3 py-3 rounded-xl text-sm font-medium hover:bg-muted transition-colors active:bg-muted/80"
               >
                 {isDarkMode ? (
                   <Sun className="w-4 h-4" />

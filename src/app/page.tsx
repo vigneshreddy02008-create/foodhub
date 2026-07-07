@@ -87,7 +87,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen pb-20 md:pb-0">
       {/* ============ Sticky Top Bar ============ */}
-      <div className="sticky top-16 md:top-20 z-30 bg-background/95 backdrop-blur-md border-b border-border">
+      <div className="sticky top-14 md:top-20 z-30 bg-background/95 backdrop-blur-md border-b border-border">
         {/* Location & Delivery Info */}
         <div className="flex items-center justify-between px-4 py-2">
           <button
@@ -154,14 +154,14 @@ export default function HomePage() {
             <div className="px-4 mb-3">
               <h2 className="text-lg font-bold text-secondary dark:text-white">What's on your mind?</h2>
             </div>
-            <div className="flex gap-3 overflow-x-auto scrollbar-none px-4 snap-x snap-mandatory pb-2">
+            <div className="flex gap-3 overflow-x-auto scrollbar-none px-4 snap-x snap-mandatory pb-2 touch-pan-x">
               {cuisines.map((cuisine) => {
                 const isSelected = selectedCuisine === cuisine.toLowerCase();
                 return (
                   <button
                     key={cuisine}
                     onClick={() => setSelectedCuisine(isSelected ? null : cuisine.toLowerCase())}
-                    className="snap-start flex flex-col items-center gap-1.5 min-w-[72px]"
+                    className="snap-start flex flex-col items-center gap-1.5 min-w-[72px] active:scale-95 transition-transform"
                   >
                     <div
                       className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl transition-all duration-200 ${
@@ -249,8 +249,7 @@ export default function HomePage() {
                     transition={{ delay: index * 0.03 }}
                   >
                     <Link href={`/restaurant/${restaurant.id}`}>
-                      <div className="flex gap-3 p-3 rounded-2xl border border-border bg-card hover:shadow-lg transition-all active:scale-[0.98]">
-                        <div className="relative w-20 h-20 md:w-28 md:h-28 rounded-xl overflow-hidden flex-shrink-0">
+                      <div className="flex gap-3 p-3 rounded-2xl border border-border bg-card hover:shadow-lg transition-all active:scale-[0.98]">                          <div className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden flex-shrink-0">
                           <img
                             src={restaurant.banner_image}
                             alt={restaurant.name}
@@ -311,7 +310,7 @@ export default function HomePage() {
               <h2 className="text-lg font-bold text-secondary dark:text-white">Offers & Deals</h2>
               <button className="text-xs text-primary font-medium">View All</button>
             </div>
-            <div className="flex gap-3 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-2">
+            <div className="flex gap-3 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-2 touch-pan-x">
               {[
                 { title: '50% OFF', desc: 'First order', code: 'WELCOME50', color: 'from-red-500 to-orange-500' },
                 { title: 'Free Delivery', desc: 'Orders above $20', code: 'FREEDEL', color: 'from-green-500 to-emerald-500' },
@@ -320,7 +319,7 @@ export default function HomePage() {
               ].map((offer, i) => (
                 <div
                   key={i}
-                  className={`snap-start min-w-[200px] bg-gradient-to-br ${offer.color} rounded-2xl p-4 text-white`}
+                  className={`snap-start min-w-[200px] bg-gradient-to-br ${offer.color} rounded-2xl p-4 text-white flex-shrink-0`}
                 >
                   <p className="text-xl font-extrabold">{offer.title}</p>
                   <p className="text-sm text-white/80 mt-0.5">{offer.desc}</p>

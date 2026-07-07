@@ -99,17 +99,17 @@ export default function OrderTrackingPage() {
 
   return (
     <div className="min-h-screen py-8">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 md:pb-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
+          className="text-center mb-6 sm:mb-8"
         >
-          <Badge className="mb-4 px-4 py-1.5 text-sm bg-green-500/10 text-green-600 border-green-200">
+          <Badge className="mb-3 sm:mb-4 px-3 sm:px-4 py-1 text-xs sm:text-sm bg-green-500/10 text-green-600 border-green-200">
             {order.status === 'delivered' ? 'Delivered' : 'Live'}
           </Badge>
-          <h1 className="text-3xl font-bold text-secondary dark:text-white mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-secondary dark:text-white mb-2">
             {order.status === 'delivered' ? 'Order Delivered!' : 'Order in Progress'}
           </h1>
           <p className="text-muted-foreground">
@@ -122,23 +122,22 @@ export default function OrderTrackingPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-2xl p-8 text-center mb-8"
+            className="glass-card rounded-2xl p-6 sm:p-8 text-center mb-6 sm:mb-8"
           >
-            <p className="text-sm text-muted-foreground mb-2">Estimated delivery in</p>
-            <div className="text-5xl font-extrabold text-primary mb-2 font-mono">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-1 sm:mb-2">Estimated delivery in</p>
+            <div className="text-4xl sm:text-5xl font-extrabold text-primary mb-1 sm:mb-2 font-mono">
               {eta.minutes}:{eta.seconds.toString().padStart(2, '0')}
             </div>
-            <p className="text-sm text-muted-foreground">Arriving soon!</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">Arriving soon!</p>
           </motion.div>
         )}
 
-        {/* Order Status Timeline */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="glass-card rounded-2xl p-6 mb-8"
-        >
+        {/* Order Status Timeline */}          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="glass-card rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8"
+          >
           <div className="space-y-0">
             {statuses.map(([key, status], index) => {
               const isCompleted = index <= currentStatusIndex;
@@ -215,7 +214,7 @@ export default function OrderTrackingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="glass-card rounded-2xl p-6 mb-8"
+            className="glass-card rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8"
           >
             <h2 className="font-semibold text-lg mb-4">Delivery Partner</h2>
             <div className="flex items-center justify-between">
@@ -261,7 +260,7 @@ export default function OrderTrackingPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="glass-card rounded-2xl p-6"
+          className="glass-card rounded-2xl p-4 sm:p-6"
         >
           <h2 className="font-semibold text-lg mb-4">Order Details</h2>
           <div className="space-y-3">

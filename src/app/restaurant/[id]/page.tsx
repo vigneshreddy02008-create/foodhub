@@ -114,63 +114,61 @@ export default function RestaurantPage() {
       </div>
 
       {/* Restaurant Info */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="glass-card rounded-2xl p-6 mb-8"
         >
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-            <img
-              src={restaurant.logo}
-              alt={restaurant.name}
-              className="w-20 h-20 rounded-2xl object-cover border-2 border-border"
-            />
-            <div className="flex-1">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h1 className="text-2xl md:text-3xl font-bold text-secondary dark:text-white">
-                    {restaurant.name}
-                  </h1>
-                  <p className="text-muted-foreground text-sm mt-1">
-                    {restaurant.cuisine_types.join(' • ')}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <Share2 className="w-4 h-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <Heart className="w-4 h-4" />
-                  </Button>
-                </div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              <img
+                src={restaurant.logo}
+                alt={restaurant.name}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-border"
+              />
+              <div className="flex-1 min-w-0">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-secondary dark:text-white truncate">
+                  {restaurant.name}
+                </h1>
+                <p className="text-muted-foreground text-xs sm:text-sm mt-0.5 truncate">
+                  {restaurant.cuisine_types.join(' • ')}
+                </p>
               </div>
-
-              <div className="flex flex-wrap items-center gap-4 mt-4 text-sm">
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-500/10 text-green-600 font-semibold">
-                  <Star className="w-4 h-4 fill-current" />
-                  {restaurant.rating} ({restaurant.total_ratings})
-                </div>
-                <div className="flex items-center gap-1 text-muted-foreground">
-                  <Clock className="w-4 h-4" />
-                  {restaurant.delivery_time} min
-                </div>
-                <div className="flex items-center gap-1 text-muted-foreground">
-                  <Bike className="w-4 h-4" />
-                  {formatPrice(restaurant.delivery_fee)}
-                </div>
-                <div className="flex items-center gap-1 text-muted-foreground">
-                  <MapPin className="w-4 h-4" />
-                  {restaurant.distance ? `${restaurant.distance.toFixed(1)} km` : 'N/A'}
-                </div>
-                <Badge variant="outline" className={restaurant.is_open ? 'bg-green-500/10 text-green-600 border-green-200' : 'bg-red-500/10 text-red-600 border-red-200'}>
-                  {restaurant.is_open ? 'Open' : 'Closed'}
-                </Badge>
-              </div>
+            </div>
+            <div className="flex items-center gap-2 w-full sm:w-auto justify-end sm:justify-start">
+              <Button variant="ghost" size="icon" className="rounded-full w-9 h-9">
+                <Share2 className="w-4 h-4" />
+              </Button>
+              <Button variant="ghost" size="icon" className="rounded-full w-9 h-9">
+                <Heart className="w-4 h-4" />
+              </Button>
             </div>
           </div>
 
-          <Separator className="my-4" />
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-3 sm:mt-4 text-xs sm:text-sm">
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-500/10 text-green-600 font-semibold">
+              <Star className="w-4 h-4 fill-current" />
+              {restaurant.rating} ({restaurant.total_ratings})
+            </div>
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <Clock className="w-4 h-4" />
+              {restaurant.delivery_time} min
+            </div>
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <Bike className="w-4 h-4" />
+              {formatPrice(restaurant.delivery_fee)}
+            </div>
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <MapPin className="w-4 h-4" />
+              {restaurant.distance ? `${restaurant.distance.toFixed(1)} km` : 'N/A'}
+            </div>
+            <Badge variant="outline" className={restaurant.is_open ? 'bg-green-500/10 text-green-600 border-green-200' : 'bg-red-500/10 text-red-600 border-red-200'}>
+              {restaurant.is_open ? 'Open' : 'Closed'}
+            </Badge>
+          </div>
+
+          <Separator className="my-3 sm:my-4" />
           <p className="text-sm text-muted-foreground">{restaurant.description}</p>
 
           <div className="flex flex-wrap gap-4 mt-4">

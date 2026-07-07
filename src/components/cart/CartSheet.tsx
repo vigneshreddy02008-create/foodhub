@@ -119,8 +119,14 @@ export function CartSheet() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 250 }}
-            className="fixed right-0 top-0 h-full w-full max-w-md bg-background border-l border-border z-50 shadow-2xl flex flex-col"
+            className="fixed right-0 top-0 h-full w-full max-w-md bg-background border-l border-border z-50 shadow-2xl flex flex-col md:rounded-none rounded-t-3xl"
+            style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
           >
+            {/* Drag handle for mobile */}
+            <div className="md:hidden flex justify-center pt-2 pb-0">
+              <div className="w-10 h-1 rounded-full bg-muted-foreground/30" />
+            </div>
+
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
@@ -177,7 +183,7 @@ export function CartSheet() {
                         <img
                           src={item.food_item.images[0]}
                           alt={item.food_item.name}
-                          className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                          className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
@@ -199,21 +205,21 @@ export function CartSheet() {
                             </button>
                           </div>
                           <div className="flex items-center justify-between mt-3">
-                            <div className="flex items-center gap-1 border border-border rounded-lg">
+                            <div className="flex items-center gap-1 border border-border rounded-xl overflow-hidden">
                               <button
-                                className="p-1.5 hover:bg-muted transition-colors rounded-l-lg"
+                                className="p-2 sm:p-1.5 hover:bg-muted transition-colors"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                               >
-                                <Minus className="w-3.5 h-3.5" />
+                                <Minus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                               </button>
-                              <span className="text-sm font-medium w-8 text-center">
+                              <span className="text-sm font-medium min-w-[32px] text-center">
                                 {item.quantity}
                               </span>
                               <button
-                                className="p-1.5 hover:bg-muted transition-colors rounded-r-lg"
+                                className="p-2 sm:p-1.5 hover:bg-muted transition-colors"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
                               >
-                                <Plus className="w-3.5 h-3.5" />
+                                <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                               </button>
                             </div>
                             <span className="font-semibold text-sm">
