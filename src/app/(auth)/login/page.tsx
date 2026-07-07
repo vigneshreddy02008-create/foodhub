@@ -10,25 +10,21 @@ import {
   EyeOff,
   ArrowRight,
   Smartphone,
+  AlertCircle,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { APP_NAME } from '@/lib/constants';
+import { useSupabaseAuth } from '@/hooks/useSupabaseAuth';
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    // Simulate authentication
-    setTimeout(() => setIsLoading(false), 1500);
-  };
+  const { signIn, signInWithGoogle, isLoading, error, clearError } = useSupabaseAuth();
 
   return (
     <div className="min-h-screen flex items-center justify-center py-20 px-4">
@@ -62,7 +58,22 @@ export default function LoginPage() {
 
         {/* Login Form */}
         <div className="glass-card rounded-2xl p-8">
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={(e) => { e.preventDefault(); signIn(email, password); }} className="space-y-4">
+            {/* Error Message */}
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-2 p-3 rounded-xl bg-destructive/10 text-destructive text-sm"
+              >
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{error.message}</span>
+                <button onClick={clearError} className="ml-auto hover:opacity-70">
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </motion.div>
+            )}
+
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
@@ -73,7 +84,7 @@ export default function LoginPage() {
                   placeholder="you@example.com"
                   className="pl-10 h-12 rounded-xl"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => { setEmail(e.target.value); clearError(); }}
                   required
                 />
               </div>
@@ -97,7 +108,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => { setPassword(e.target.value); clearError(); }}
                   required
                 />
                 <button

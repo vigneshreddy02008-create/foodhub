@@ -6,6 +6,7 @@ import { CartSheet } from '@/components/cart/CartSheet';
 import { ChatBot } from '@/components/ai/ChatBot';
 import { PwaRegister } from '@/components/layout/PwaRegister';
 import { AuthProvider } from '@/components/auth/AuthProvider';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { useUIStore } from '@/store/uiStore';
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -36,6 +37,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       />
       <CartSheet />
       <ChatBot />
+      <MobileBottomNav />
     </>
   );
 }
