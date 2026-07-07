@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Tag,
 } from 'lucide-react';
+import { useState } from 'react';
 import { useIsClient } from '@/hooks/useIsClient';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +20,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCartStore } from '@/store/cartStore';
 import { formatPrice } from '@/lib/utils';
 import { DELIVERY_FEE, TAX_RATE, TIP_AMOUNTS } from '@/lib/constants';
+import type { Coupon } from '@/types';
 
 export function CartSheet() {
   const isClient = useIsClient();
@@ -27,18 +29,74 @@ export function CartSheet() {
     isOpen,
     closeCart,
     restaurant,
+    coupon,
     removeItem,
     updateQuantity,
     tipAmount,
     setTipAmount,
+    setCoupon,
     clearCart,
   } = useCartStore();
+
+  const [couponCode, setCouponCode] = useState('');
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponError, setCouponError] = useState('');
 
   const subtotal = items.reduce((sum, item) => sum + item.total_price * item.quantity, 0);
   const deliveryFee = restaurant?.delivery_fee ?? DELIVERY_FEE;
   const tax = subtotal * TAX_RATE;
-  const discount = 0;
-  const total = subtotal + deliveryFee + tax + tipAmount - discount;
+  const discount = coupon ?
+    (coupon.discount_type === 'percentage'
+      ? subtotal * (coupon.discount_value / 100)
+      : coupon.discount_value
+    ) : 0;
+  const appliedDiscount = Math.min(discount, coupon?.max_discount ?? discount);
+  const total = subtotal + deliveryFee + tax + tipAmount - appliedDiscount;
+
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setCouponLoading(true);
+    setCouponError('');
+
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: couponCode.trim(), subtotal }),
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        const applied: Coupon = {
+          id: result.data.id,
+          code: result.data.code,
+          description: result.data.description,
+          discount_type: result.data.discount_type,
+          discount_value: result.data.discount_value,
+          minimum_order: result.data.minimum_order,
+          max_discount: result.data.max_discount,
+          usage_limit: result.data.usage_limit,
+          used_count: result.data.used_count,
+          is_active: result.data.is_active,
+          expires_at: result.data.expires_at,
+          created_at: result.data.created_at,
+        };
+        setCoupon(applied);
+        setCouponCode('');
+      } else {
+        setCouponError(result.error || 'Invalid coupon code');
+      }
+    } catch {
+      setCouponError('Failed to validate coupon. Please try again.');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setCoupon(null);
+    setCouponError('');
+  };
 
   if (!isClient) return null;
 
@@ -170,16 +228,56 @@ export function CartSheet() {
 
                 {/* Coupon */}
                 <div className="px-4 py-3 border-t border-border">
-                  <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-primary" />
-                    <Input
-                      placeholder="Enter coupon code"
-                      className="h-9 text-sm rounded-lg"
-                    />
-                    <Button size="sm" variant="outline" className="h-9 rounded-lg">
-                      Apply
-                    </Button>
-                  </div>
+                  {coupon ? (
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-green-500/10 border border-green-200">
+                      <div className="flex items-center gap-2">
+                        <Tag className="w-4 h-4 text-green-600" />
+                        <div>
+                          <p className="text-sm font-semibold text-green-700 dark:text-green-400">
+                            {coupon.code}
+                          </p>
+                          <p className="text-xs text-green-600/70">
+                            {coupon.description} • -{formatPrice(appliedDiscount)}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        onClick={handleRemoveCoupon}
+                        className="text-green-600 hover:text-green-800 transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Tag className="w-4 h-4 text-primary flex-shrink-0" />
+                        <Input
+                          placeholder="Enter coupon code"
+                          className="h-9 text-sm rounded-lg"
+                          value={couponCode}
+                          onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setCouponError(''); }}
+                          onKeyDown={(e) => e.key === 'Enter' && handleApplyCoupon()}
+                        />
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-9 rounded-lg"
+                          onClick={handleApplyCoupon}
+                          disabled={couponLoading || !couponCode.trim()}
+                        >
+                          {couponLoading ? (
+                            <div className="w-3.5 h-3.5 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin" />
+                          ) : (
+                            'Apply'
+                          )}
+                        </Button>
+                      </div>
+                      {couponError && (
+                        <p className="text-xs text-destructive ml-6">{couponError}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Tip */}
@@ -220,6 +318,12 @@ export function CartSheet() {
                     <div className="flex justify-between text-sm text-muted-foreground">
                       <span>Tip</span>
                       <span>{formatPrice(tipAmount)}</span>
+                    </div>
+                  )}
+                  {appliedDiscount > 0 && (
+                    <div className="flex justify-between text-sm text-green-600">
+                      <span>Discount ({coupon?.code})</span>
+                      <span>-{formatPrice(appliedDiscount)}</span>
                     </div>
                   )}
                   <Separator />

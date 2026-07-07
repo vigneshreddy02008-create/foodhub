@@ -2,22 +2,43 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, Phone, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import {
+  Mail,
+  Lock,
+  User,
+  Phone,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  AlertCircle,
+  X,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { APP_NAME } from '@/lib/constants';
+import { useSupabaseAuth } from '@/hooks/useSupabaseAuth';
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const { signUp, signInWithGoogle, isLoading, error, clearError } = useSupabaseAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    setTimeout(() => setIsLoading(false), 1500);
+    const fullName = `${firstName} ${lastName}`.trim();
+    const success = await signUp(email, password, fullName);
+    if (success) {
+      router.push('/');
+    }
   };
 
   return (
@@ -50,17 +71,46 @@ export default function RegisterPage() {
 
         <div className="glass-card rounded-2xl p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Error Message */}
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-2 p-3 rounded-xl bg-destructive/10 text-destructive text-sm"
+              >
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{error.message}</span>
+                <button type="button" onClick={clearError} className="ml-auto hover:opacity-70">
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </motion.div>
+            )}
+
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="firstName">First Name</Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input id="firstName" placeholder="John" className="pl-10 h-12 rounded-xl" required />
+                  <Input
+                    id="firstName"
+                    placeholder="John"
+                    className="pl-10 h-12 rounded-xl"
+                    value={firstName}
+                    onChange={(e) => { setFirstName(e.target.value); clearError(); }}
+                    required
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="lastName">Last Name</Label>
-                <Input id="lastName" placeholder="Doe" className="h-12 rounded-xl" required />
+                <Input
+                  id="lastName"
+                  placeholder="Doe"
+                  className="h-12 rounded-xl"
+                  value={lastName}
+                  onChange={(e) => { setLastName(e.target.value); clearError(); }}
+                  required
+                />
               </div>
             </div>
 
@@ -73,6 +123,8 @@ export default function RegisterPage() {
                   type="email"
                   placeholder="you@example.com"
                   className="pl-10 h-12 rounded-xl"
+                  value={email}
+                  onChange={(e) => { setEmail(e.target.value); clearError(); }}
                   required
                 />
               </div>
@@ -87,6 +139,8 @@ export default function RegisterPage() {
                   type="tel"
                   placeholder="+1 (555) 123-4567"
                   className="pl-10 h-12 rounded-xl"
+                  value={phone}
+                  onChange={(e) => { setPhone(e.target.value); clearError(); }}
                 />
               </div>
             </div>
@@ -100,6 +154,8 @@ export default function RegisterPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Create a strong password"
                   className="pl-10 pr-10 h-12 rounded-xl"
+                  value={password}
+                  onChange={(e) => { setPassword(e.target.value); clearError(); }}
                   required
                 />
                 <button
@@ -138,7 +194,11 @@ export default function RegisterPage() {
             </span>
           </div>
 
-          <Button variant="outline" className="w-full h-12 rounded-xl gap-3">
+          <Button
+            variant="outline"
+            className="w-full h-12 rounded-xl gap-3"
+            onClick={signInWithGoogle}
+          >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
               <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />

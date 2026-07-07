@@ -152,18 +152,19 @@ export function Header() {
             </Button>
 
             {/* User Menu */}
-            {isAuthenticated && user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger>
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <Avatar className="w-8 h-8">
-                      <AvatarImage src={user.avatar_url || MOCK_IMAGES.avatar} />
-                      <AvatarFallback className="bg-primary/10 text-primary text-xs">
-                        {user.full_name?.charAt(0) || 'U'}
-                      </AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
+            {isAuthenticated && user ? (                    <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button variant="ghost" size="icon" className="rounded-full">
+                      <Avatar className="w-8 h-8">
+                        <AvatarImage src={user.avatar_url || MOCK_IMAGES.avatar} />
+                        <AvatarFallback className="bg-primary/10 text-primary text-xs">
+                          {user.full_name?.charAt(0) || 'U'}
+                        </AvatarFallback>
+                      </Avatar>
+                    </Button>
+                  }
+                />
                 <DropdownMenuContent align="end" className="w-56 glass-card">
                   <DropdownMenuLabel>
                     <div className="flex flex-col">

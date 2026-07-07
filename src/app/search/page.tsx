@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -15,6 +15,7 @@ import {
   Mic,
   Filter,
   ChevronDown,
+  Navigation,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +25,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { mockRestaurants, getCuisineTypes } from '@/data/mockData';
 import { formatPrice, formatDistance } from '@/lib/utils';
 import { CUISINE_TYPES, SORT_OPTIONS } from '@/lib/constants';
+import { useGeolocation } from '@/hooks/useGeolocation';
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
@@ -41,8 +43,18 @@ export default function SearchPage() {
   const [isOpenOnly, setIsOpenOnly] = useState(false);
   const [sortBy, setSortBy] = useState('rating');
   const [isListening, setIsListening] = useState(false);
+  const geo = useGeolocation();
 
-  const filteredRestaurants = mockRestaurants.filter((r) => {
+  // Compute distance for each restaurant using user's geolocation (no mutation)
+  const getRestaurantDistance = (r: typeof mockRestaurants[0]) =>
+    geo.isAvailable ? geo.getDistanceTo(r.latitude, r.longitude) : r.distance || 999;
+
+  const restaurantsWithDistance = mockRestaurants.map((r) => ({
+    ...r,
+    distance: getRestaurantDistance(r),
+  }));
+
+  const filteredRestaurants = restaurantsWithDistance.filter((r) => {
     const matchesQuery =
       r.name.toLowerCase().includes(query.toLowerCase()) ||
       r.cuisine_types.some((c) => c.toLowerCase().includes(query.toLowerCase())) ||
@@ -134,12 +146,14 @@ export default function SearchPage() {
 
             {/* Filter Sheet (Mobile/Tablet) */}
             <Sheet>
-              <SheetTrigger>
-                <Button variant="outline" className="h-14 px-5 rounded-2xl gap-2">
-                  <SlidersHorizontal className="w-5 h-5" />
-                  <span className="hidden sm:inline">Filters</span>
-                </Button>
-              </SheetTrigger>
+              <SheetTrigger
+                render={
+                  <Button variant="outline" className="h-14 px-5 rounded-2xl gap-2">
+                    <SlidersHorizontal className="w-5 h-5" />
+                    <span className="hidden sm:inline">Filters</span>
+                  </Button>
+                }
+              />
               <SheetContent side="left" className="w-80">
                 <SheetHeader>
                   <SheetTitle>Filters</SheetTitle>

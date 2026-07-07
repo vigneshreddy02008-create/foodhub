@@ -22,6 +22,7 @@ import {
   Shield,
   Edit2,
   Trash2,
+  RotateCcw,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -131,32 +132,49 @@ export default function UserDashboard() {
                   <div className="space-y-4">
                     <h2 className="text-xl font-bold text-secondary dark:text-white mb-4">My Orders</h2>
                     {orders.map((order) => (
-                      <Link key={order.id} href={`/order-tracking/${order.id}`}>
-                        <div className="glass-card rounded-2xl p-4 hover:shadow-lg transition-all group">
-                          <div className="flex items-center justify-between mb-3">
-                            <Badge className={
-                              order.status === 'delivered' ? 'bg-green-500/10 text-green-600 border-green-200' :
-                              order.status === 'out_for_delivery' ? 'bg-blue-500/10 text-blue-600 border-blue-200' :
-                              'bg-yellow-500/10 text-yellow-600 border-yellow-200'
-                            }>
-                              {order.status.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
-                            </Badge>
-                            <span className="text-sm text-muted-foreground">
-                              {formatDateTime(order.created_at)}
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="font-semibold">{order.items.map(i => i.food_item_name).join(', ')}</p>
-                              <p className="text-sm text-muted-foreground">{order.items.length} items</p>
+                      <div key={order.id}>
+                        <Link href={`/order-tracking/${order.id}`}>
+                          <div className="glass-card rounded-2xl p-4 hover:shadow-lg transition-all group">
+                            <div className="flex items-center justify-between mb-3">
+                              <Badge className={
+                                order.status === 'delivered' ? 'bg-green-500/10 text-green-600 border-green-200' :
+                                order.status === 'out_for_delivery' ? 'bg-blue-500/10 text-blue-600 border-blue-200' :
+                                'bg-yellow-500/10 text-yellow-600 border-yellow-200'
+                              }>
+                                {order.status.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
+                              </Badge>
+                              <span className="text-sm text-muted-foreground">
+                                {formatDateTime(order.created_at)}
+                              </span>
                             </div>
-                            <div className="flex items-center gap-3">
-                              <span className="font-bold">{formatPrice(order.total_amount)}</span>
-                              <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <p className="font-semibold">{order.items.map(i => i.food_item_name).join(', ')}</p>
+                                <p className="text-sm text-muted-foreground">{order.items.length} items</p>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <span className="font-bold">{formatPrice(order.total_amount)}</span>
+                                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </Link>
+                        </Link>
+                        {/* Reorder button for delivered orders */}
+                        {order.status === 'delivered' && (
+                          <div className="mt-2 flex justify-end">
+                            <Link href={`/restaurant/${order.restaurant_id}`}>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="rounded-xl gap-1.5 text-xs h-8"
+                              >
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                Reorder
+                              </Button>
+                            </Link>
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 )}

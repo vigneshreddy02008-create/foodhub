@@ -12,10 +12,20 @@ import {
   Phone,
   MessageCircle,
   Star,
+  AlertCircle,
+  ThumbsUp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from '@/components/ui/dialog';
 import { formatPrice } from '@/lib/utils';
 import { mockOrders, getRestaurantById } from '@/data/mockData';
 import { ORDER_STATUS_FLOW } from '@/lib/constants';
@@ -27,6 +37,13 @@ export default function OrderTrackingPage() {
   const router = useRouter();
   const order = mockOrders.find((o) => o.id === params.id);
   const restaurant = order ? getRestaurantById(order.restaurant_id) : null;
+
+  // Rate & Review state
+  const [showReview, setShowReview] = useState(false);
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
+  const [hoveredRating, setHoveredRating] = useState(0);
 
   const [currentStatusIndex, setCurrentStatusIndex] = useState(
     order ? Object.keys(ORDER_STATUS_FLOW).indexOf(order.status) : 0
@@ -298,8 +315,160 @@ export default function OrderTrackingPage() {
           </div>
         </motion.div>
 
+        {/* Cancel Order */}
+        {order.status !== 'delivered' && order.status !== 'cancelled' && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="text-center mt-8"
+          >
+            <Dialog>
+              <DialogTrigger
+                render={
+                  <Button variant="outline" className="rounded-xl gap-2 text-destructive border-destructive/30 hover:bg-destructive/10">
+                    <AlertCircle className="w-4 h-4" />
+                    Cancel Order
+                  </Button>
+                }
+              />
+              <DialogContent className="sm:max-w-sm">
+                <DialogHeader>
+                  <DialogTitle>Cancel Order?</DialogTitle>
+                </DialogHeader>
+                <p className="text-sm text-muted-foreground">
+                  Are you sure you want to cancel this order? This action cannot be undone.
+                </p>
+                <div className="flex gap-3 mt-4">
+                  <DialogClose
+                    render={
+                      <Button variant="outline" className="flex-1 rounded-xl">
+                        Keep Order
+                      </Button>
+                    }
+                  />
+                  <Button
+                    className="flex-1 rounded-xl bg-destructive hover:bg-destructive/90 text-white"
+                    onClick={() => {
+                      // In mock mode, redirect to home
+                      router.push('/');
+                    }}
+                  >
+                    Yes, Cancel
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </motion.div>
+        )}
+
+        {/* Rate & Review — shown after delivery */}
+        {order.status === 'delivered' && !reviewSubmitted && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="glass-card rounded-2xl p-6 mb-8 text-center"
+          >
+            {!showReview ? (
+              <>
+                <ThumbsUp className="w-12 h-12 text-primary mx-auto mb-3" />
+                <h2 className="text-xl font-bold text-secondary dark:text-white mb-2">
+                  How was your meal?
+                </h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Your feedback helps {restaurant?.name} improve
+                </p>
+                <Button
+                  className="rounded-xl bg-gradient-primary gap-2"
+                  onClick={() => setShowReview(true)}
+                >
+                  <Star className="w-4 h-4" />
+                  Rate & Review
+                </Button>
+              </>
+            ) : (
+              <div className="space-y-4">
+                <h3 className="font-semibold">Rate your experience</h3>
+
+                {/* Star Rating */}
+                <div className="flex justify-center gap-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setReviewRating(star)}
+                      onMouseEnter={() => setHoveredRating(star)}
+                      onMouseLeave={() => setHoveredRating(0)}
+                      className="transition-transform hover:scale-110"
+                    >
+                      <Star
+                        className={`w-8 h-8 ${
+                          star <= (hoveredRating || reviewRating)
+                            ? 'text-yellow-400 fill-yellow-400'
+                            : 'text-gray-300 dark:text-gray-600'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Comment */}
+                <textarea
+                  className="w-full rounded-xl border border-border bg-background p-3 text-sm resize-none"
+                  rows={3}
+                  placeholder="Tell us about your experience..."
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                />
+
+                {/* Submit */}
+                <div className="flex gap-3">
+                  <Button
+                    variant="outline"
+                    className="flex-1 rounded-xl"
+                    onClick={() => { setShowReview(false); setReviewRating(0); setReviewComment(''); }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    className="flex-1 rounded-xl bg-gradient-primary"
+                    disabled={reviewRating === 0}
+                    onClick={() => {
+                      setReviewSubmitted(true);
+                      setShowReview(false);
+                    }}
+                  >
+                    Submit Review
+                  </Button>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {/* Review Submitted Confirmation */}
+        {reviewSubmitted && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="glass-card rounded-2xl p-6 mb-8 text-center"
+          >
+            <div className="w-14 h-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-3">
+              <ThumbsUp className="w-7 h-7 text-green-500" />
+            </div>
+            <h3 className="font-semibold text-lg mb-1">Thank you for your feedback!</h3>
+            <p className="text-sm text-muted-foreground">
+              You rated {restaurant?.name} {reviewRating}/5
+            </p>
+            {reviewComment && (
+              <p className="text-sm text-muted-foreground mt-2 italic">"{reviewComment}"</p>
+            )}
+          </motion.div>
+        )}
+
         {/* Help Button */}
-        <div className="text-center mt-8">
+        <div className="text-center mt-4">
           <Button variant="outline" className="rounded-xl gap-2">
             <MessageCircle className="w-4 h-4" />
             Need Help?

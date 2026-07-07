@@ -408,12 +408,14 @@ export default function RestaurantPage() {
               Reserve a table at {restaurant.name} for your special occasion.
             </p>
             <Dialog>
-              <DialogTrigger>
-                <Button className="rounded-xl bg-gradient-primary">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Reserve Now
-                </Button>
-              </DialogTrigger>
+              <DialogTrigger
+                render={
+                  <Button className="rounded-xl bg-gradient-primary">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    Reserve Now
+                  </Button>
+                }
+              />
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Book a Table</DialogTitle>

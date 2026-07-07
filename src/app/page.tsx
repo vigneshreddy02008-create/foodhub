@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -12,6 +12,8 @@ import {
   Bike,
   SlidersHorizontal,
   Mic,
+  Navigation,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +21,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { mockRestaurants, getCuisineTypes } from '@/data/mockData';
 import { formatPrice, formatDistance } from '@/lib/utils';
 import { SORT_OPTIONS } from '@/lib/constants';
+import { useGeolocation } from '@/hooks/useGeolocation';
 
 // Cuisine icons
 const cuisineIcons: Record<string, string> = {
@@ -35,9 +38,17 @@ export default function HomePage() {
   const [selectedCuisine, setSelectedCuisine] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState('rating');
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+  const geo = useGeolocation();
+
+  // Compute distance for each restaurant using user's geolocation (no mutation)
+  const getRestaurantDistance = (r: typeof mockRestaurants[0]) =>
+    geo.isAvailable ? geo.getDistanceTo(r.latitude, r.longitude) : r.distance || 999;
 
   // Filter & sort restaurants
-  let restaurants = [...mockRestaurants];
+  let restaurants = [...mockRestaurants].map((r) => ({
+    ...r,
+    distance: getRestaurantDistance(r),
+  }));
 
   if (selectedCuisine) {
     restaurants = restaurants.filter((r) =>
@@ -79,10 +90,22 @@ export default function HomePage() {
       <div className="sticky top-16 md:top-20 z-30 bg-background/95 backdrop-blur-md border-b border-border">
         {/* Location & Delivery Info */}
         <div className="flex items-center justify-between px-4 py-2">
-          <button className="flex items-center gap-1.5 text-sm">
-            <MapPin className="w-4 h-4 text-primary" />
-            <span className="font-semibold text-secondary dark:text-white">New York, NY</span>
-            <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+          <button
+            className="flex items-center gap-1.5 text-sm"
+            onClick={geo.isLoading ? undefined : geo.requestLocation}
+            title="Click to update location"
+          >
+            {geo.isLoading ? (
+              <Loader2 className="w-4 h-4 text-primary animate-spin" />
+            ) : (
+              <MapPin className="w-4 h-4 text-primary" />
+            )}
+            <span className="font-semibold text-secondary dark:text-white">{geo.city}</span>
+            {geo.isAvailable ? (
+              <Navigation className="w-3 h-3 text-green-500" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+            )}
           </button>
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             <Clock className="w-3 h-3" />
@@ -189,11 +212,13 @@ export default function HomePage() {
                   </select>
                   {/* Filter */}
                   <Sheet>
-                    <SheetTrigger>
-                      <Button variant="outline" size="icon" className="rounded-xl w-9 h-9">
-                        <SlidersHorizontal className="w-4 h-4" />
-                      </Button>
-                    </SheetTrigger>
+                    <SheetTrigger
+                      render={
+                        <Button variant="outline" size="icon" className="rounded-xl w-9 h-9">
+                          <SlidersHorizontal className="w-4 h-4" />
+                        </Button>
+                      }
+                    />
                     <SheetContent side="right" className="w-80">
                       <SheetHeader>
                         <SheetTitle>Filters</SheetTitle>
